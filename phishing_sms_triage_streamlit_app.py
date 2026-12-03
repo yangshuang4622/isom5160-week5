@@ -11,8 +11,6 @@ import torch
 import torch.nn.functional as F
 import transformers
 
-st.write("Transformers:", transformers.__version__)
-st.write("PyTorch:", torch.__version__)
 
 try:
     from transformers.models.distilbert.modeling_distilbert import (
