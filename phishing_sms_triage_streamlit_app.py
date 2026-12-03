@@ -9,7 +9,19 @@ Safety: human review required; confidence is NOT proof of phishing.
 import streamlit as st
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+import transformers
+
+st.write("Transformers:", transformers.__version__)
+st.write("PyTorch:", torch.__version__)
+
+try:
+    from transformers.models.distilbert.modeling_distilbert import (
+        DistilBertForSequenceClassification,
+    )
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+except Exception as error:
+    st.exception(error)
+    st.stop()
 
 MODEL_NAME = "RachelYANG/phishing_finetuned_toy2"
 
